@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    give me numbers --
+    <form action="" method="POST">
+        {% csrf_token %}
+        <label>num1 :- </label>
+        <input type="number" name="num1">
+        {% if error1 %}
+            <p>enter the first number</p>
+        {% endif %}
+
+        <label>num2 :- </label>
+        <input type="number" name="num2">
+        {% if error2 %}
+            <p>enter the second number</p>
+        {% endif %}
+
+        <input type="submit">
+    </form>
+
+    {{output}}
+</body>
+</html>

@@ -19,9 +19,13 @@ from django.urls import path, include
 from . import views
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path("home/", views.home),
-    path("help/", views.help),
-    path("about/", views.about),
-    path("base/", views.base)
+    # path('admin/', admin.site.urls),
+    # path("home/", views.home),
+    # path("help/", views.help),
+    # path("about/", views.about),
+    # path("base/", views.base),
+    # path("form/", views.userform),
+    # path("form2/", views.sumnums),
+    path("form3/", views.userform2),
+    path("form4/", views.userInputForm),
 ]
