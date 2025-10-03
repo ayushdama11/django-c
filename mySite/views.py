@@ -53,13 +53,17 @@ def userform2(request):
     return render(request, "userform.html", {"req": request, "n1": n1, "n2": n2, "n3": n3})
 
 def userInputForm(request):
-    data = {}
     f = forms.userInput()
-    data = {"form": f}
+    fullname = ""
+    ph = ""
 
-    fn = request.POST.get("first_name")
-    ln = request.POST.get("last_name")
-    ph = request.POST.get("phone")
-    print(fn, ln, ph)
+    if request.method=="POST":
+        fn = request.POST.get("first_name", "")
+        ln = request.POST.get("last_name", "")
+        ph = request.POST.get("phone", "")
 
-    return render(request, "form4.html", data)
+        fullname = fn+" "+ln
+
+        print(fn, ln, ph)
+
+    return render(request, "form4.html", {"form": f, "fullname": fullname, "phone": ph})
